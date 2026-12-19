@@ -1,0 +1,1027 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-19T09:26:33.047Z",
+    "baseUrl": "http://localhost:8080",
+    "cases": [
+      {
+        "id": "M01",
+        "title": "开屏干净、无预设数据",
+        "status": "ok",
+        "tags": [
+          "memory"
+        ]
+      },
+      {
+        "id": "C01",
+        "title": "一句话三槽位：别太油/不吃花生/30以内",
+        "status": "ok",
+        "tags": [
+          "nlu",
+          "delivery"
+        ]
+      },
+      {
+        "id": "C02",
+        "title": "少量信息 → 只补缺口追问 → 推荐 → 次日画像预填",
+        "status": "ok",
+        "tags": [
+          "clarification",
+          "memory",
+          "nlu"
+        ]
+      },
+      {
+        "id": "C03",
+        "title": "后置否定 + 中文数字 + 不吃辣",
+        "status": "ok",
+        "tags": [
+          "nlu",
+          "delivery"
+        ]
+      },
+      {
+        "id": "C04",
+        "title": "无忌口清空旧忌口 + 预算不限只清本轮",
+        "status": "ok",
+        "tags": [
+          "nlu",
+          "memory"
+        ]
+      },
+      {
+        "id": "C05",
+        "title": "两次随便：不写画像、不污染长期偏好",
+        "status": "ok",
+        "tags": [
+          "clarification",
+          "nlu",
+          "memory"
+        ]
+      },
+      {
+        "id": "C06",
+        "title": "换一批：排除上一组并保持列表",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "delivery",
+          "nlu"
+        ]
+      },
+      {
+        "id": "C07",
+        "title": "太油了：排除当前套餐、记录 badcase、保持列表",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "delivery",
+          "nlu"
+        ]
+      },
+      {
+        "id": "M02",
+        "title": "就这个写回餐次、幂等、次日自动避开昨日主菜",
+        "status": "ok",
+        "tags": [
+          "memory",
+          "multi-turn",
+          "delivery"
+        ]
+      },
+      {
+        "id": "M03",
+        "title": "面板手动编辑 + 对话修改双向联动并落盘",
+        "status": "ok",
+        "tags": [
+          "memory",
+          "nlu",
+          "delivery"
+        ]
+      },
+      {
+        "id": "C08",
+        "title": "改条件：想吃川菜/不要香菜/30以内（菜系软偏好）",
+        "status": "ok",
+        "tags": [
+          "nlu",
+          "delivery",
+          "multi-turn"
+        ]
+      },
+      {
+        "id": "C09",
+        "title": "空集兜底给放宽项，放宽预算后出列表",
+        "status": "ok",
+        "tags": [
+          "nlu",
+          "delivery",
+          "clarification"
+        ]
+      },
+      {
+        "id": "C10",
+        "title": "闲聊不抽槽位、不进推荐",
+        "status": "ok",
+        "tags": [
+          "nlu",
+          "multi-turn"
+        ]
+      },
+      {
+        "id": "F01",
+        "title": "模型不可用：规则解析 + 本地推荐值兜底",
+        "status": "ok",
+        "tags": [
+          "fallback",
+          "multi-turn",
+          "nlu",
+          "delivery",
+          "memory"
+        ]
+      },
+      {
+        "id": "R01",
+        "title": "规则兜底解析器 NLU 回归",
+        "status": "ok",
+        "tags": [
+          "fallback",
+          "nlu"
+        ]
+      },
+      {
+        "id": "M04",
+        "title": "按日期保存会话、日期列表与清空缓存",
+        "status": "ok",
+        "tags": [
+          "memory"
+        ]
+      },
+      {
+        "id": "C11",
+        "title": "需求澄清：先给预算再补忌口，缺口自适应",
+        "status": "ok",
+        "tags": [
+          "clarification",
+          "nlu",
+          "multi-turn"
+        ]
+      },
+      {
+        "id": "C12",
+        "title": "需求澄清：两问用尽后走默认 30 元假设并声明",
+        "status": "ok",
+        "tags": [
+          "clarification",
+          "multi-turn",
+          "delivery"
+        ]
+      },
+      {
+        "id": "C13",
+        "title": "需求澄清：一句话给全信息则零追问",
+        "status": "ok",
+        "tags": [
+          "clarification",
+          "nlu",
+          "delivery",
+          "memory"
+        ]
+      },
+      {
+        "id": "D01",
+        "title": "多轮对话：补条件 → 换一批 → 吐槽偏贵",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "nlu",
+          "delivery"
+        ]
+      },
+      {
+        "id": "D02",
+        "title": "多轮对话：澄清中改口补预算与主食",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "clarification",
+          "nlu",
+          "delivery"
+        ]
+      },
+      {
+        "id": "D03",
+        "title": "多轮对话：确认后再改口味继续推荐",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "nlu",
+          "delivery",
+          "memory"
+        ]
+      },
+      {
+        "id": "C14",
+        "title": "口味偏好：比较辣的牛肉不按菜系选，按辣度与食材匹配",
+        "status": "ok",
+        "tags": [
+          "nlu",
+          "delivery",
+          "multi-turn"
+        ]
+      },
+      {
+        "id": "D05",
+        "title": "多轮追加：另外推荐一批低卡食物（排除上一组 + 个性化回复）",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "nlu",
+          "delivery"
+        ]
+      },
+      {
+        "id": "D06",
+        "title": "多轮对话：减脂低卡 → 澄清后推荐低卡列表",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "clarification",
+          "delivery"
+        ]
+      },
+      {
+        "id": "D04",
+        "title": "多轮对话：闲聊打断不丢状态，后续仍可推荐",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "nlu",
+          "delivery"
+        ]
+      }
+    ],
+    "metrics": {
+      "nlu": {
+        "pass": 77,
+        "total": 77,
+        "pct": 100,
+        "failures": 0
+      },
+      "action": {
+        "pass": 93,
+        "total": 93,
+        "pct": 100,
+        "failures": 0
+      },
+      "delivery": {
+        "pass": 156,
+        "total": 156,
+        "pct": 100,
+        "failures": 0
+      },
+      "memory": {
+        "pass": 27,
+        "total": 27,
+        "pct": 100,
+        "failures": 0
+      },
+      "fallback_nlu": {
+        "pass": 27,
+        "total": 27,
+        "pct": 100,
+        "failures": 0
+      },
+      "fallback_action": {
+        "pass": 3,
+        "total": 3,
+        "pct": 100,
+        "failures": 0
+      },
+      "fallback_delivery": {
+        "pass": 12,
+        "total": 12,
+        "pct": 100,
+        "failures": 0
+      },
+      "fallback_memory": {
+        "pass": 1,
+        "total": 1,
+        "pct": 100,
+        "failures": 0
+      }
+    },
+    "byTag": {
+      "memory": {
+        "pass": 136,
+        "total": 136,
+        "pct": 100,
+        "buckets": {
+          "action": {
+            "pass": 24,
+            "total": 24,
+            "pct": 100
+          },
+          "memory": {
+            "pass": 26,
+            "total": 26,
+            "pct": 100
+          },
+          "nlu": {
+            "pass": 22,
+            "total": 22,
+            "pct": 100
+          },
+          "delivery": {
+            "pass": 42,
+            "total": 42,
+            "pct": 100
+          },
+          "fallback_nlu": {
+            "pass": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "fallback_action": {
+            "pass": 3,
+            "total": 3,
+            "pct": 100
+          },
+          "fallback_delivery": {
+            "pass": 12,
+            "total": 12,
+            "pct": 100
+          },
+          "fallback_memory": {
+            "pass": 1,
+            "total": 1,
+            "pct": 100
+          }
+        }
+      },
+      "nlu": {
+        "pass": 338,
+        "total": 338,
+        "pct": 100,
+        "buckets": {
+          "nlu": {
+            "pass": 71,
+            "total": 71,
+            "pct": 100
+          },
+          "action": {
+            "pass": 73,
+            "total": 73,
+            "pct": 100
+          },
+          "delivery": {
+            "pass": 138,
+            "total": 138,
+            "pct": 100
+          },
+          "memory": {
+            "pass": 13,
+            "total": 13,
+            "pct": 100
+          },
+          "fallback_nlu": {
+            "pass": 27,
+            "total": 27,
+            "pct": 100
+          },
+          "fallback_action": {
+            "pass": 3,
+            "total": 3,
+            "pct": 100
+          },
+          "fallback_delivery": {
+            "pass": 12,
+            "total": 12,
+            "pct": 100
+          },
+          "fallback_memory": {
+            "pass": 1,
+            "total": 1,
+            "pct": 100
+          }
+        }
+      },
+      "delivery": {
+        "pass": 302,
+        "total": 302,
+        "pct": 100,
+        "buckets": {
+          "nlu": {
+            "pass": 63,
+            "total": 63,
+            "pct": 100
+          },
+          "action": {
+            "pass": 73,
+            "total": 73,
+            "pct": 100
+          },
+          "delivery": {
+            "pass": 132,
+            "total": 132,
+            "pct": 100
+          },
+          "memory": {
+            "pass": 12,
+            "total": 12,
+            "pct": 100
+          },
+          "fallback_nlu": {
+            "pass": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "fallback_action": {
+            "pass": 3,
+            "total": 3,
+            "pct": 100
+          },
+          "fallback_delivery": {
+            "pass": 12,
+            "total": 12,
+            "pct": 100
+          },
+          "fallback_memory": {
+            "pass": 1,
+            "total": 1,
+            "pct": 100
+          }
+        }
+      },
+      "clarification": {
+        "pass": 116,
+        "total": 116,
+        "pct": 100,
+        "buckets": {
+          "nlu": {
+            "pass": 28,
+            "total": 28,
+            "pct": 100
+          },
+          "action": {
+            "pass": 35,
+            "total": 35,
+            "pct": 100
+          },
+          "delivery": {
+            "pass": 48,
+            "total": 48,
+            "pct": 100
+          },
+          "memory": {
+            "pass": 5,
+            "total": 5,
+            "pct": 100
+          }
+        }
+      },
+      "multi-turn": {
+        "pass": 251,
+        "total": 251,
+        "pct": 100,
+        "buckets": {
+          "action": {
+            "pass": 67,
+            "total": 67,
+            "pct": 100
+          },
+          "nlu": {
+            "pass": 45,
+            "total": 45,
+            "pct": 100
+          },
+          "delivery": {
+            "pass": 108,
+            "total": 108,
+            "pct": 100
+          },
+          "memory": {
+            "pass": 9,
+            "total": 9,
+            "pct": 100
+          },
+          "fallback_nlu": {
+            "pass": 6,
+            "total": 6,
+            "pct": 100
+          },
+          "fallback_action": {
+            "pass": 3,
+            "total": 3,
+            "pct": 100
+          },
+          "fallback_delivery": {
+            "pass": 12,
+            "total": 12,
+            "pct": 100
+          },
+          "fallback_memory": {
+            "pass": 1,
+            "total": 1,
+            "pct": 100
+          }
+        }
+      },
+      "fallback": {
+        "pass": 43,
+        "total": 43,
+        "pct": 100,
+        "buckets": {
+          "fallback_nlu": {
+            "pass": 27,
+            "total": 27,
+            "pct": 100
+          },
+          "fallback_action": {
+            "pass": 3,
+            "total": 3,
+            "pct": 100
+          },
+          "fallback_delivery": {
+            "pass": 12,
+            "total": 12,
+            "pct": 100
+          },
+          "fallback_memory": {
+            "pass": 1,
+            "total": 1,
+            "pct": 100
+          }
+        }
+      }
+    },
+    "ai": {
+      "interpretSuccessRate": 100,
+      "rankSuccessRate": 100,
+      "rankFallbackCount": 0
+    },
+    "latency": {
+      "interpret": {
+        "avg": 1212,
+        "p50": 1116,
+        "p95": 1923,
+        "n": 46
+      },
+      "rank": {
+        "avg": 1574,
+        "p50": 1494,
+        "p95": 2403,
+        "n": 28
+      },
+      "e2e": {
+        "avg": 2185,
+        "p50": 2115,
+        "p95": 3931,
+        "n": 46
+      },
+      "fallbackE2e": {
+        "avg": 1,
+        "p50": 0,
+        "p95": 2,
+        "n": 2
+      }
+    },
+    "failures": []
+  },
+  "metrics": {
+    "nlu": {
+      "pass": 77,
+      "total": 77,
+      "failures": []
+    },
+    "action": {
+      "pass": 93,
+      "total": 93,
+      "failures": []
+    },
+    "delivery": {
+      "pass": 156,
+      "total": 156,
+      "failures": []
+    },
+    "memory": {
+      "pass": 27,
+      "total": 27,
+      "failures": []
+    },
+    "fallback_nlu": {
+      "pass": 27,
+      "total": 27,
+      "failures": []
+    },
+    "fallback_action": {
+      "pass": 3,
+      "total": 3,
+      "failures": []
+    },
+    "fallback_delivery": {
+      "pass": 12,
+      "total": 12,
+      "failures": []
+    },
+    "fallback_memory": {
+      "pass": 1,
+      "total": 1,
+      "failures": []
+    }
+  },
+  "stats": {
+    "interpretAttempts": 46,
+    "interpretOk": 46,
+    "rankAttempts": 28,
+    "rankOk": 28,
+    "rankFallback": 0,
+    "interpretLat": [
+      1823,
+      1079,
+      674,
+      1609,
+      1208,
+      1040,
+      1051,
+      1500,
+      728,
+      1015,
+      1789,
+      775,
+      985,
+      1116,
+      3054,
+      1111,
+      1170,
+      1257,
+      965,
+      1923,
+      1372,
+      891,
+      695,
+      710,
+      714,
+      937,
+      1350,
+      1308,
+      918,
+      1728,
+      723,
+      760,
+      2096,
+      1534,
+      1434,
+      1363,
+      1150,
+      847,
+      845,
+      529,
+      1300,
+      1014,
+      1862,
+      1549,
+      1140,
+      1127
+    ],
+    "rankLat": [
+      1348,
+      1059,
+      563,
+      2142,
+      2403,
+      900,
+      1416,
+      1413,
+      1674,
+      1656,
+      1807,
+      1468,
+      2699,
+      1643,
+      1416,
+      1957,
+      1147,
+      1041,
+      2204,
+      1031,
+      1609,
+      1751,
+      1140,
+      1255,
+      1741,
+      1494,
+      1933,
+      2155
+    ],
+    "e2eLat": [
+      3199,
+      1089,
+      677,
+      2691,
+      1783,
+      3207,
+      1069,
+      3931,
+      1644,
+      1029,
+      3221,
+      2214,
+      2676,
+      1132,
+      3069,
+      2775,
+      2993,
+      2733,
+      981,
+      4645,
+      1375,
+      2553,
+      697,
+      2146,
+      718,
+      947,
+      3331,
+      2461,
+      1987,
+      3956,
+      737,
+      1804,
+      2115,
+      1545,
+      3074,
+      3134,
+      1157,
+      1994,
+      851,
+      1794,
+      3050,
+      2516,
+      1867,
+      3514,
+      1156,
+      3290
+    ],
+    "fallbackE2eLat": [
+      2,
+      0
+    ],
+    "cases": [
+      {
+        "id": "M01",
+        "title": "开屏干净、无预设数据",
+        "status": "ok",
+        "tags": [
+          "memory"
+        ]
+      },
+      {
+        "id": "C01",
+        "title": "一句话三槽位：别太油/不吃花生/30以内",
+        "status": "ok",
+        "tags": [
+          "nlu",
+          "delivery"
+        ]
+      },
+      {
+        "id": "C02",
+        "title": "少量信息 → 只补缺口追问 → 推荐 → 次日画像预填",
+        "status": "ok",
+        "tags": [
+          "clarification",
+          "memory",
+          "nlu"
+        ]
+      },
+      {
+        "id": "C03",
+        "title": "后置否定 + 中文数字 + 不吃辣",
+        "status": "ok",
+        "tags": [
+          "nlu",
+          "delivery"
+        ]
+      },
+      {
+        "id": "C04",
+        "title": "无忌口清空旧忌口 + 预算不限只清本轮",
+        "status": "ok",
+        "tags": [
+          "nlu",
+          "memory"
+        ]
+      },
+      {
+        "id": "C05",
+        "title": "两次随便：不写画像、不污染长期偏好",
+        "status": "ok",
+        "tags": [
+          "clarification",
+          "nlu",
+          "memory"
+        ]
+      },
+      {
+        "id": "C06",
+        "title": "换一批：排除上一组并保持列表",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "delivery",
+          "nlu"
+        ]
+      },
+      {
+        "id": "C07",
+        "title": "太油了：排除当前套餐、记录 badcase、保持列表",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "delivery",
+          "nlu"
+        ]
+      },
+      {
+        "id": "M02",
+        "title": "就这个写回餐次、幂等、次日自动避开昨日主菜",
+        "status": "ok",
+        "tags": [
+          "memory",
+          "multi-turn",
+          "delivery"
+        ]
+      },
+      {
+        "id": "M03",
+        "title": "面板手动编辑 + 对话修改双向联动并落盘",
+        "status": "ok",
+        "tags": [
+          "memory",
+          "nlu",
+          "delivery"
+        ]
+      },
+      {
+        "id": "C08",
+        "title": "改条件：想吃川菜/不要香菜/30以内（菜系软偏好）",
+        "status": "ok",
+        "tags": [
+          "nlu",
+          "delivery",
+          "multi-turn"
+        ]
+      },
+      {
+        "id": "C09",
+        "title": "空集兜底给放宽项，放宽预算后出列表",
+        "status": "ok",
+        "tags": [
+          "nlu",
+          "delivery",
+          "clarification"
+        ]
+      },
+      {
+        "id": "C10",
+        "title": "闲聊不抽槽位、不进推荐",
+        "status": "ok",
+        "tags": [
+          "nlu",
+          "multi-turn"
+        ]
+      },
+      {
+        "id": "F01",
+        "title": "模型不可用：规则解析 + 本地推荐值兜底",
+        "status": "ok",
+        "tags": [
+          "fallback",
+          "multi-turn",
+          "nlu",
+          "delivery",
+          "memory"
+        ]
+      },
+      {
+        "id": "R01",
+        "title": "规则兜底解析器 NLU 回归",
+        "status": "ok",
+        "tags": [
+          "fallback",
+          "nlu"
+        ]
+      },
+      {
+        "id": "M04",
+        "title": "按日期保存会话、日期列表与清空缓存",
+        "status": "ok",
+        "tags": [
+          "memory"
+        ]
+      },
+      {
+        "id": "C11",
+        "title": "需求澄清：先给预算再补忌口，缺口自适应",
+        "status": "ok",
+        "tags": [
+          "clarification",
+          "nlu",
+          "multi-turn"
+        ]
+      },
+      {
+        "id": "C12",
+        "title": "需求澄清：两问用尽后走默认 30 元假设并声明",
+        "status": "ok",
+        "tags": [
+          "clarification",
+          "multi-turn",
+          "delivery"
+        ]
+      },
+      {
+        "id": "C13",
+        "title": "需求澄清：一句话给全信息则零追问",
+        "status": "ok",
+        "tags": [
+          "clarification",
+          "nlu",
+          "delivery",
+          "memory"
+        ]
+      },
+      {
+        "id": "D01",
+        "title": "多轮对话：补条件 → 换一批 → 吐槽偏贵",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "nlu",
+          "delivery"
+        ]
+      },
+      {
+        "id": "D02",
+        "title": "多轮对话：澄清中改口补预算与主食",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "clarification",
+          "nlu",
+          "delivery"
+        ]
+      },
+      {
+        "id": "D03",
+        "title": "多轮对话：确认后再改口味继续推荐",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "nlu",
+          "delivery",
+          "memory"
+        ]
+      },
+      {
+        "id": "C14",
+        "title": "口味偏好：比较辣的牛肉不按菜系选，按辣度与食材匹配",
+        "status": "ok",
+        "tags": [
+          "nlu",
+          "delivery",
+          "multi-turn"
+        ]
+      },
+      {
+        "id": "D05",
+        "title": "多轮追加：另外推荐一批低卡食物（排除上一组 + 个性化回复）",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "nlu",
+          "delivery"
+        ]
+      },
+      {
+        "id": "D06",
+        "title": "多轮对话：减脂低卡 → 澄清后推荐低卡列表",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "clarification",
+          "delivery"
+        ]
+      },
+      {
+        "id": "D04",
+        "title": "多轮对话：闲聊打断不丢状态，后续仍可推荐",
+        "status": "ok",
+        "tags": [
+          "multi-turn",
+          "nlu",
+          "delivery"
+        ]
+      }
+    ]
+  }
+}

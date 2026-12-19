@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>今天午饭吃什么？· 产品介绍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f7f2ea;
+    --card: #fffdf9;
+    --ink: #2f2b26;
+    --ink-2: #4f4a43;
+    --muted: #8f8574;
+    --faint: #a99b85;
+    --line: #eadfd0;
+    --soft: #f3ece2;
+    --accent: #4f4a43;
+    --good: #5f7a5f;
+    --good-bg: #eef3ea;
+    --warn: #a05a45;
+    --warn-bg: #f8ede8;
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STZhongsong", "SimSun", Georgia, serif;
+    --sans: "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1000px 460px at 88% -8%, rgba(201,187,166,.26), transparent 65%),
+      linear-gradient(180deg, #fbf9f4 0%, var(--bg) 45%, #f3ece2 100%);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--ink-2); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero { padding: 58px 0 28px; position: relative; overflow: hidden; }
+  .hero::after {
+    content: ""; position: absolute; right: -80px; top: -110px; width: 320px; height: 320px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(201,187,166,.32), transparent 68%);
+  }
+  .eyebrow { font-size: 11px; letter-spacing: .26em; color: var(--faint); margin-bottom: 12px; }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(34px, 5vw, 50px); line-height: 1.15;
+    margin: 0 0 12px; letter-spacing: .03em;
+    background: linear-gradient(120deg, #2b2722 0%, #4f4a43 48%, #9a8c78 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero .sub { font-family: var(--serif); font-size: 18px; color: var(--ink-2); margin: 0 0 14px; letter-spacing: .05em; }
+  .lede { max-width: 780px; font-size: 14.5px; color: var(--ink-2); margin: 0 0 20px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .chip { font-size: 11.5px; color: var(--muted); padding: 4px 11px; border-radius: 999px; background: rgba(255,253,249,.8); border: 1px solid var(--line); }
+  .btn {
+    display: inline-flex; align-items: center; height: 36px; padding: 0 15px; border-radius: 11px;
+    font-size: 12.5px; font-weight: 600; text-decoration: none; cursor: pointer;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fbf9f4; }
+  .btn + .btn { margin-left: 8px; }
+
+  /* Nav */
+  .topnav {
+    position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px);
+    background: rgba(250,247,242,.88); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .topnav .inner { display: flex; gap: 6px; overflow-x: auto; padding: 8px 24px; max-width: 1040px; margin: 0 auto; scrollbar-width: none; }
+  .topnav .inner::-webkit-scrollbar { display: none; }
+  .topnav a {
+    flex: none; text-decoration: none; white-space: nowrap; font-size: 12px; color: var(--muted);
+    padding: 5px 11px; border-radius: 999px; border: 1px solid transparent;
+  }
+  .topnav a:hover { color: var(--ink); background: var(--card); border-color: var(--line); }
+
+  section { padding: 40px 0 6px; scroll-margin-top: 52px; }
+  .kicker { font-size: 10.5px; letter-spacing: .24em; color: var(--faint); margin-bottom: 5px; }
+  h2 { font-family: var(--serif); font-size: clamp(23px, 3vw, 29px); margin: 0 0 6px; letter-spacing: .03em; }
+  .desc { font-size: 13px; color: var(--muted); margin: 0 0 18px; max-width: 820px; }
+  h3 { font-family: var(--serif); font-size: 16px; margin: 24px 0 10px; letter-spacing: .02em; }
+
+  .card { background: rgba(255,253,249,.9); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: 0 8px 24px rgba(79,74,67,.06); }
+  .quote {
+    border-left: 3px solid var(--line); background: rgba(255,253,249,.65); padding: 11px 15px;
+    font-family: var(--serif); font-size: 14px; color: var(--ink-2); border-radius: 0 12px 12px 0; margin: 0 0 16px;
+  }
+
+  /* Requirements grid */
+  .req-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+  @media (max-width: 900px) { .req-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 560px) { .req-grid { grid-template-columns: 1fr; } }
+  .req {
+    background: linear-gradient(150deg, #fffdf9, #f8f2e9); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .req .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .req .name { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .tag { font-size: 9.5px; padding: 1px 7px; border-radius: 999px; letter-spacing: .04em; white-space: nowrap; }
+  .tag.hard { background: var(--warn-bg); color: var(--warn); }
+  .tag.soft { background: var(--soft); color: var(--muted); }
+  .req .say { font-size: 11.5px; color: var(--muted); font-style: italic; }
+  .req .how { font-size: 12px; color: var(--ink-2); line-height: 1.6; }
+  .req .effect { font-size: 10.5px; color: var(--good); background: var(--good-bg); border-radius: 8px; padding: 4px 8px; margin-top: auto; }
+
+  /* Simple flow */
+  .flow-box { background: linear-gradient(160deg, rgba(255,253,249,.92), rgba(246,240,230,.8)); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 10px 26px rgba(79,74,67,.06); }
+  .flow { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: stretch; }
+  .step {
+    position: relative; flex: 1 1 120px; min-width: 118px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 13px; padding: 10px 11px; box-shadow: 0 3px 10px rgba(79,74,67,.05);
+  }
+  .step:not(:last-child)::after {
+    content: "→"; position: absolute; right: -18px; top: 50%; transform: translateY(-50%); color: var(--faint); font-size: 15px;
+  }
+  .step .n { font-size: 9.5px; letter-spacing: .12em; color: var(--faint); }
+  .step .t { font-size: 12.5px; font-weight: 600; margin: 2px 0 3px; }
+  .step .d { font-size: 10.5px; color: var(--muted); line-height: 1.55; }
+  .step.accent { background: var(--accent); border-color: var(--accent); color: #fbf9f4; }
+  .step.accent .n, .step.accent .d { color: rgba(251,249,244,.72); }
+  .step.good { background: var(--good-bg); border-color: #cfdcc9; }
+  @media (max-width: 720px) {
+    .step::after { display: none; }
+    .flow { gap: 9px; }
+    .step { flex: 1 1 46%; min-width: 0; }
+  }
+
+  .branch3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+  @media (max-width: 720px) { .branch3 { grid-template-columns: 1fr; } }
+  .branches { border: 1px dashed var(--line); border-radius: 13px; padding: 11px 12px; background: rgba(255,253,249,.65); }
+  .branches b { display: block; font-size: 12px; margin-bottom: 4px; }
+  .branches span { font-size: 11px; color: var(--muted); line-height: 1.55; display: block; }
+
+  /* Effects */
+  .effect-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  @media (max-width: 720px) { .effect-grid { grid-template-columns: 1fr; } }
+  .effect-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 15px; }
+  .effect-card h4 { margin: 0 0 4px; font-size: 13px; display: flex; align-items: center; gap: 7px; }
+  .effect-card h4 i { font-style: normal; width: 22px; height: 22px; border-radius: 7px; background: var(--soft); color: var(--ink-2); font-size: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+  .effect-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .effect-card p b { color: var(--ink-2); }
+
+  /* Decisions */
+  .dec-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  @media (max-width: 720px) { .dec-grid { grid-template-columns: 1fr; } }
+  .dec { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 15px; }
+  .dec .q { font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+  .dec .q span { color: var(--faint); font-weight: 500; font-size: 10.5px; margin-right: 6px; }
+  .dec p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .dec p b { color: var(--ink-2); }
+  .chain-box { background: linear-gradient(150deg, rgba(255,253,249,.94), rgba(245,238,228,.8)); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 15px; margin-bottom: 14px; }
+  .chain-head { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 10px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .chain-head span { font-size: 10.5px; font-weight: 400; color: var(--faint); }
+  .chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; }
+  .cf { display: inline-flex; flex-direction: column; line-height: 1.35; font-size: 11.5px; font-weight: 600; color: var(--ink-2); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+  .cf small { font-size: 9px; font-weight: 400; color: var(--faint); margin-top: 1px; }
+  .cf.q { background: var(--accent); border-color: var(--accent); color: #fbf9f4; }
+  .cf.q small { color: rgba(251,249,244,.7); }
+  .cf.mem { background: var(--good-bg); border-color: #cfdcc9; }
+  .cf-arrow { color: var(--faint); font-size: 13px; line-height: 1; padding: 0 1px; }
+  .chain-steps { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+  @media (max-width: 720px) { .chain-steps { grid-template-columns: 1fr; } }
+  .chain-step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .chain-step .cs-top { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+  .chain-step .cs-no { width: 20px; height: 20px; border-radius: 6px; background: var(--soft); color: var(--ink-2); font-size: 9.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .chain-step p { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.6; }
+  .chain-step.start { background: linear-gradient(145deg, #fffdf9, #f1e9dd); }
+  .chain-step.start .cs-no { background: var(--accent); color: #fbf9f4; }
+  .chain-step.end { background: var(--good-bg); border-color: #cfdcc9; }
+  .chain-step.end .cs-no { background: #6f8a6f; color: #fff; }
+
+  /* Results */
+  .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 760px) { .metric-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  .metric { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; }
+  .metric .v { font-family: var(--serif); font-size: 25px; font-weight: 700; line-height: 1.1; }
+  .metric .v small { font-size: 11px; color: var(--muted); font-weight: 500; margin-left: 2px; }
+  .metric .k { font-size: 11.5px; color: var(--ink-2); font-weight: 600; margin-top: 3px; }
+  .metric .s { font-size: 10px; color: var(--muted); margin-top: 1px; }
+  .bar { height: 4px; border-radius: 999px; background: var(--soft); margin-top: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #b7c4ae, #6f8a6f); border-radius: 999px; }
+  .result-note { font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+  .result-note b { color: var(--ink-2); }
+
+  .steps-list { display: flex; flex-direction: column; gap: 8px; }
+  .try { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; color: var(--ink-2); }
+  .try b { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fbf9f4; font-size: 10px; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+
+  footer { margin-top: 36px; padding: 20px 0 40px; border-top: 1px solid var(--line); color: var(--faint); font-size: 11px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; }
+
+  @media print {
+    body { background: #fff; }
+    .topnav { display: none; }
+    section { padding: 16px 0 4px; break-inside: avoid; }
+    .flow-box, .card, .req, .dec, .effect-card, .metric { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">产品介绍 · 外卖运营 Product Builder 实操题</div>
+    <h1>今天午饭吃什么？</h1>
+    <p class="sub">先替你把午饭定下来，再把理由和选择权还给你。</p>
+    <p class="lede">把「不知道吃什么、翻来翻去很费时间」做成 <b>说一句 → 看一眼 → 一键选</b> 的午饭决策助手。LLM 负责听懂人话、给推荐值，并生成自然个性化的回应；忌口、预算、少油、主食、不重复这些硬条件，以及可核验理由和记忆边界，全部由本地规则保证。</p>
+    <div class="chips">
+      <span class="chip">手机语音 · 长按说话</span>
+      <span class="chip">AI 随时澄清 · 最多 2 问</span>
+      <span class="chip">跨天记忆 · 点餐 Personal Agent</span>
+      <span class="chip">硬约束 0 违规</span>
+      <span class="chip">96 道模拟菜品 · 14 家门店</span>
+    </div>
+    <a class="btn primary" href="./" data-demo target="_blank" rel="noopener">打开 Demo →</a>
+    <button class="btn" onclick="window.print()">打印 / 存为 PDF</button>
+  </div>
+</header>
+
+<nav class="topnav">
+  <div class="inner">
+    <a href="#needs">01 用户需求拆解</a>
+    <a href="#effects">02 关键效果</a>
+    <a href="#decisions">03 关键工程决策</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 01 用户需求拆解（重点） -->
+  <section id="needs">
+    <div class="kicker">01 · NEEDS BREAKDOWN</div>
+    <h2>用户需求拆解</h2>
+    <p class="desc">把用户原声拆成 6 个可判定的需求：哪些是零容忍硬约束，哪些是排序偏好，哪些交给记忆。</p>
+
+    <div class="quote">“我平时一个人在办公室吃午饭，每天打开外卖软件，都不知道点什么，翻来翻去很费时间。我希望能按自己的口味选，避开不吃的食材，连续两天别吃同一道主菜，也希望少油少炸，尽量有主食，根据我的偏好来推荐。”</div>
+
+    <div class="req-grid">
+      <div class="req">
+        <div class="top"><span class="name">避开不吃的食材</span><span class="tag hard">硬约束 · 永不放宽</span></div>
+        <div class="say">“避开不吃的食材”</div>
+        <div class="how">10 类忌口标签 + 否定词识别（不吃香菜 / 香菜免了）；在食材里命中就直接排除，不让模型自由发挥。</div>
+        <div class="effect">效果：评测忌口违规 0 次</div>
+      </div>
+
+      <div class="req">
+        <div class="top"><span class="name">按口味选</span><span class="tag soft">软偏好 · 打分排序</span></div>
+        <div class="say">“按自己的口味选”</div>
+        <div class="how">菜系、辣度、想吃食材、店铺评分分开建模。比如“比较辣的牛肉”只匹配<strong>辣度 + 牛肉</strong>，不硬推川菜。</div>
+        <div class="effect">效果：每道菜标注不辣 / 微辣 / 中辣 / 特辣</div>
+      </div>
+
+      <div class="req">
+        <div class="top"><span class="name">少油少炸 / 低卡</span><span class="tag hard">硬约束 + 加分</span></div>
+        <div class="say">“也希望少油少炸”</div>
+        <div class="how">开启后油炸 / 油度 3 直接出局；说“低卡 / 减脂”时 ≤500 千卡 +40 分，模型推荐值同步优先低卡。</div>
+        <div class="effect">效果：支持“另外推荐一批低卡的食物”</div>
+      </div>
+
+      <div class="req">
+        <div class="top"><span class="name">尽量有主食</span><span class="tag hard">硬开关 + 加分</span></div>
+        <div class="say">“尽量有主食”</div>
+        <div class="how">开启后无主食出局，打分再 +10；默认关闭，不误伤轻食党。推荐的是门店套餐搭配（主菜 + 配菜/例汤/饮品）。</div>
+        <div class="effect">效果：一餐完整、吃得饱</div>
+      </div>
+
+      <div class="req">
+        <div class="top"><span class="name">连续两天不重复</span><span class="tag hard">硬约束</span></div>
+        <div class="say">“连续两天别吃同一道主菜”</div>
+        <div class="how">“就这个”写入餐次历史；次日按 mainDish 自动避开昨天吃过的主菜，同一天重复确认只记一次。</div>
+        <div class="effect">效果：次日避重 100%</div>
+      </div>
+
+      <div class="req">
+        <div class="top"><span class="name">预算内 + 记住偏好</span><span class="tag soft">硬过滤 + 长期记忆</span></div>
+        <div class="say">“一个人吃午饭，翻来翻去很费时间”</div>
+        <div class="how">预算超出直接不出现；说过的忌口 / 预算 / 少油 / 主食写进记忆，下次免问；对话里说的和右上角「个性化口味」面板改的，是同一份数据。</div>
+        <div class="effect">效果：越用越省事，且随时可修改 / 清空</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 关键效果 -->
+  <section id="effects">
+    <div class="kicker">02 · KEY EXPERIENCE</div>
+    <h2>关键效果</h2>
+    <div class="effect-grid">
+      <div class="effect-card">
+        <h4><i>1</i>手机上说一句，AI 随时澄清，点餐阻力大大减小</h4>
+        <p>用户不用学筛选器：在手机上点麦克风，或 <b>APP 端长按输入框按住说话</b>，直接说出非结构化需求，比如「我想吃一些比较辣的牛肉，30 以内」。AI 边听边拆意图与条件，只追问真正缺的信息（最多 2 次），并可点 <b>没有 / 30以内 / 直接推荐</b> 跳过；不用翻列表，直接给出 3 家店套餐结论。</p>
+        <div class="chips" style="margin:10px 0 0">
+          <span class="chip">手机语音 / 长按说话</span>
+          <span class="chip">AI 只补缺口 · 最多 2 问</span>
+          <span class="chip">可随时跳过</span>
+          <span class="chip">直出 3 家店套餐</span>
+        </div>
+      </div>
+      <div class="effect-card">
+        <h4><i>2</i>跨天对话记忆，做点餐领域的 Personal Agent</h4>
+        <p>系统记得你明确说过的忌口、预算、少油、主食与口味偏好：<b>次日自动预填、免问，并避开昨天吃过的主菜</b>；每次「选这个」写入餐次、收藏与菜系计数，偏油 / 偏贵 / 不合适当日排除。对话里改偏好与右上角「个性化口味」面板手动编辑是同一份数据；每天一段独立会话，可点顶部日期回看历史对话。「随便 / 不限」只影响本轮、不污染画像，也可一键清空记忆。</p>
+        <div class="chips" style="margin:10px 0 0">
+          <span class="chip">跨天免问</span>
+          <span class="chip">次日主菜避重</span>
+          <span class="chip">对话 ↔ 面板双向同步</span>
+          <span class="chip">日期会话回看</span>
+          <span class="chip">可一键清空</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 关键工程决策 -->
+  <section id="decisions">
+    <div class="kicker">03 · ENGINEERING DECISIONS</div>
+    <h2>关键工程决策</h2>
+    <p class="desc">只保留 4 条真正影响体验与信任的决策，分别落在从 query 到记忆的整条链路上。</p>
+
+    <div class="chain-box">
+      <div class="chain-head">一条完整链路 <span>用户 query → 个性化记忆，每个环节解决什么问题</span></div>
+      <div class="chain-steps">
+        <div class="chain-step start">
+          <div class="cs-top"><span class="cs-no">01</span>用户 query</div>
+          <p>手机上点麦克风或 APP 端长按输入框按住说话，也可以打字、点首屏 sug；直接说出非结构化需求，例如「比较辣的牛肉，30 以内」。</p>
+        </div>
+        <div class="chain-step">
+          <div class="cs-top"><span class="cs-no">02</span>意图理解</div>
+          <p>流式 AI 解析判断这是点餐、改条件、反馈、放宽还是闲聊；模型同时生成一句自然、个性化的回应，比如「好嘞，给你换一批更轻负担的低卡套餐～」。</p>
+        </div>
+        <div class="chain-step">
+          <div class="cs-top"><span class="cs-no">03</span>槽位填充</div>
+          <p>抽出菜系、辣度、想吃食材、忌口、预算、少油、主食、低卡等条件，并分清硬约束 / 软偏好、本轮有效 / 写入长期记忆；「随便 / 不限」不污染画像。</p>
+        </div>
+        <div class="chain-step">
+          <div class="cs-top"><span class="cs-no">04</span>需求澄清</div>
+          <p>只补真正缺的信息：缺忌口问一次，缺预算问一次，最多 2 问；每个追问都给 sug（没有 / 30以内 / 直接推荐），答非所问时按默认 30 元推进并明确说明假设。</p>
+        </div>
+        <div class="chain-step">
+          <div class="cs-top"><span class="cs-no">05</span>餐品检索</div>
+          <p>先过五道硬闸：忌口 → 预算 → 少油少炸 → 要有主食 → 主菜避重，逐闸计数、可解释；忌口永不放宽，候选为空只建议放宽预算 / 少油 / 主食。</p>
+        </div>
+        <div class="chain-step">
+          <div class="cs-top"><span class="cs-no">06</span>推荐值排序 · 分页</div>
+          <p>本地先按菜系、油度、预算、主食、店铺评分、食材、辣度、低卡等加权挑出前 12 个候选；模型给出 0–100 推荐值与推荐语；按推荐值降序每批 3 个，上一批 / 下一批页面内切换。</p>
+        </div>
+        <div class="chain-step">
+          <div class="cs-top"><span class="cs-no">07</span>反馈修正</div>
+          <p>「选这个」幂等写入餐次；偏油 / 偏贵 / 不合适当日排除并记录 badcase；放宽只影响本轮；翻页不丢前一批，条件变化时清空旧页面重新排序。</p>
+        </div>
+        <div class="chain-step end">
+          <div class="cs-top"><span class="cs-no">08</span>个性化记忆</div>
+          <p>明确说过的偏好写入长期画像，餐次历史用于次日主菜避重；对话里改偏好与右上角「高级设置」面板双向同步；每天独立会话可回看，也可一键清空记忆。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dec-grid">
+      <div class="dec">
+        <div class="q"><span>01</span>LLM 做三件事：听懂 + 打分 + 说人话</div>
+        <p>模型负责意图/槽位解析、推荐值打分，以及生成对用户的自然回应（推荐开场、追问回应、闲聊 reply）；<b>过滤、硬约束、可核验理由、兜底与记忆边界由本地保证</b>。模型超时或失败时自动回退规则解析和本地推荐值，链路不断。</p>
+      </div>
+      <div class="dec">
+        <div class="q"><span>02</span>硬约束与软偏好分层</div>
+        <p>忌口/预算/少油/主食/不重复是零容忍硬闸；菜系、辣度、食材、低卡、店铺评分是加分项。<b>忌口永不放宽</b>；候选太少时只建议放宽预算/少油/主食。</p>
+      </div>
+      <div class="dec">
+        <div class="q"><span>03</span>偏好按“本轮 / 长期”分开写</div>
+        <p>明确说出的忌口、预算、少油、主食才写进长期记忆；“随便、不限、一次性的辣度/低卡”只影响本轮。画像是同一份数据：<b>对话里改、面板里改，双向同步</b>。</p>
+      </div>
+      <div class="dec">
+        <div class="q"><span>04</span>推荐值是排名页，不是一次性黑盒</div>
+        <p>模型给一批候选打完分就按推荐值降序分页，每批 3 个缓存在本地；上一批/下一批不重复调模型，翻完再评估剩余候选。排序稳定、能回溯、体验更轻。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>今天午饭吃什么？· 产品介绍 · <a href="./" data-demo target="_blank" rel="noopener">Demo 链接</a></span>
+    <span>详细文档：docs/product-intro.md · eval/cases.md · eval/report.md</span>
+  </div>
+</footer>
+
+<script>
+  // 本地双击打开 file:// 时指向本地 dev 服务；部署后指向同域根路径
+  (function () {
+    const isFile = location.protocol === 'file:';
+    document.querySelectorAll('a[data-demo]').forEach((a) => {
+      a.href = isFile ? 'http://localhost:8080/' : './';
+    });
+  })();
+</script>
+</body>
+</html>

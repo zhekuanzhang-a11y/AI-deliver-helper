@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: lunch-helper
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: OPENCODE_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://opencode.ai/inference/go/openai/v1
+      - key: LLM_MODEL
+        value: deepseek-v4.1-flash-fast

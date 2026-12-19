@@ -1,0 +1,12 @@
+node_modules
+build
+vite.config.*.timestamp-*
+core
+core.[0-9]*
+*.core
+.env
+.env.local
+.env.*.local
+*.log
+
+eval/.bundle.mjs
