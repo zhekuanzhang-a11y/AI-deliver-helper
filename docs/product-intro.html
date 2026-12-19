@@ -193,11 +193,15 @@
   footer { margin-top: 36px; padding: 20px 0 40px; border-top: 1px solid var(--line); color: var(--faint); font-size: 11px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; }
 
+  @page { size: A4; margin: 11mm 10mm; }
   @media print {
-    body { background: #fff; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fbf9f4 !important; }
+    .wrap { max-width: none; padding: 0; }
     .topnav { display: none; }
-    section { padding: 16px 0 4px; break-inside: avoid; }
-    .flow-box, .card, .req, .dec, .effect-card, .metric { box-shadow: none; break-inside: avoid; }
+    .hero { padding: 8px 0 14px; }
+    section { padding: 12px 0 4px; break-inside: auto; }
+    .flow-box, .card, .req, .dec, .effect-card, .metric, .chain-box, .chain-step { box-shadow: none; break-inside: avoid; }
   }
 </style>
 </head>
@@ -387,11 +391,13 @@
 </footer>
 
 <script>
-  // 本地双击打开 file:// 时指向本地 dev 服务；部署后指向同域根路径
+  // 本地文件 / GitHub Pages 时指向 Render 线上 Demo；同域部署时指向本站根路径
   (function () {
+    const DEMO_URL = 'https://ai-deliver-helper.onrender.com/';
     const isFile = location.protocol === 'file:';
+    const isGhPages = location.hostname.endsWith('github.io');
     document.querySelectorAll('a[data-demo]').forEach((a) => {
-      a.href = isFile ? 'http://localhost:8080/' : './';
+      a.href = isFile || isGhPages ? DEMO_URL : './';
     });
   })();
 </script>
