@@ -47,8 +47,12 @@ const InputBar = ({ onSend, disabled, encourageVoice = false }) => {
     stopRequestedRef.current = false;
     cancelledRef.current = false;
     const t = String(text || '').trim();
-    if (t) submit(t);
-    else showHint('没听清，再试一次或直接打字');
+    if (t) {
+      showHint('', 0);
+      submit(t);
+    } else {
+      showHint('没听清，再试一次或直接打字');
+    }
   };
 
   const getSR = () =>
@@ -56,15 +60,21 @@ const InputBar = ({ onSend, disabled, encourageVoice = false }) => {
 
   const startRecognition = () => {
     if (disabled || listening) return;
+    if (typeof window !== 'undefined' && window.isSecureContext === false) {
+      showHint('手机语音需要在 HTTPS 页面使用，请用 https 链接打开或直接打字', 5000);
+      return;
+    }
     const SR = getSR();
     if (!SR) {
-      showHint('当前浏览器不支持语音识别，请直接打字');
+      showHint('当前浏览器不支持语音识别，请用 Chrome / Safari 打开，或直接打字', 5000);
       return;
     }
     try {
       const rec = new SR();
       rec.lang = 'zh-CN';
-      rec.continuous = true;
+      // continuous 在 iOS / 微信 WebView 上兼容性差，这里用单段识别 + 实时中间结果；
+      // 用户再点麦克风可提前结束，浏览器自动结束时也会提交已识别的文字。
+      rec.continuous = false;
       rec.interimResults = true;
       rec.maxAlternatives = 1;
 
@@ -95,14 +105,28 @@ const InputBar = ({ onSend, disabled, encourageVoice = false }) => {
       rec.onerror = (e) => {
         if (e?.error === 'aborted') return;
         if (e?.error === 'not-allowed' || e?.error === 'service-not-allowed') {
-          showHint('麦克风未授权，请在浏览器允许麦克风后重试');
+          showHint('麦克风权限被拒绝，请允许麦克风权限后重试', 5000);
+        } else if (e?.error === 'audio-capture') {
+          showHint('没有检测到可用的麦克风，请直接打字', 5000);
         } else if (e?.error === 'no-speech') {
           showHint('没听到声音，再试一次或直接打字');
         } else if (e?.error === 'network') {
-          showHint('语音识别网络异常，请直接打字');
+          showHint('语音识别需要联网，请检查网络或直接打字', 5000);
+        } else if (e?.error === 'language-not-supported') {
+          showHint('当前浏览器不支持中文语音识别，请直接打字', 5000);
         } else {
           showHint('语音识别没成功，请再试一次或直接打字');
         }
+        // 某些 WebView 出错后不触发 onend，兜底复位，避免录音条卡住
+        setTimeout(() => {
+          if (recRef.current === rec) {
+            recRef.current = null;
+            clearEndTimer();
+            setListening(false);
+            stopRequestedRef.current = false;
+            resetTranscript();
+          }
+        }, 800);
       };
 
       rec.onend = () => {
@@ -130,11 +154,13 @@ const InputBar = ({ onSend, disabled, encourageVoice = false }) => {
       };
 
       rec.start();
-      showHint('正在录音…');
+      // 乐观进入录音态：移动端弹权限框时用户不会重复点击导致启动两次
+      setListening(true);
+      showHint('');
     } catch {
       recRef.current = null;
       setListening(false);
-      showHint('语音不可用，请直接打字');
+      showHint('语音启动失败，请直接打字或重新点击麦克风', 5000);
     }
   };
 
@@ -217,7 +243,7 @@ const InputBar = ({ onSend, disabled, encourageVoice = false }) => {
         <div className="mx-3 mt-2 rounded-xl border border-orange-300 bg-orange-50 px-3 py-2.5">
           <div className="flex items-center gap-2 text-xs text-orange-700">
             <span className="w-2 h-2 rounded-full bg-[#a05a45] animate-pulse shrink-0" />
-            <span className="flex-1">正在录音…再点一次麦克风，或点「结束录音并识别」</span>
+            <span className="flex-1">正在录音…再点麦克风或「结束录音并识别」</span>
             <span className="flex items-center gap-0.5 shrink-0">
               <span className="w-1 h-1 rounded-full bg-[#a99b85] animate-bounce" />
               <span className="w-1 h-1 rounded-full bg-[#a99b85] animate-bounce [animation-delay:120ms]" />
