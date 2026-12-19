@@ -10,3 +10,4 @@ core.[0-9]*
 *.log
 
 eval/.bundle.mjs
+package-lock.json
