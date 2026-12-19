@@ -23,7 +23,7 @@ const msg = (role, text, extra = {}) => ({ id: `m${Date.now()}_${++uid}`, role, 
 
 const QUESTIONS = {
   askAvoid: {
-    text: '有没有不吃的东西？忌口我会直接避开。',
+    text: '有没有不吃的配料？（比如不吃香菜）',
     chips: ['没有', '直接推荐'],
   },
   askBudget: {

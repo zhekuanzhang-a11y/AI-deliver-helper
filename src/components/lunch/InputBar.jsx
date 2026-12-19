@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import { Send, Mic } from 'lucide-react';
+import { Send, Mic, Square } from 'lucide-react';
 
-const LONG_PRESS_MS = 350;
-
-// 底部输入栏：文字输入 + 语音（点击麦克风）；APP/触屏端长按输入框按住说话，松开发送
+// 底部输入栏：文字输入 + 语音（点击开始录音，再点麦克风/结束按钮停止并识别）
 const InputBar = ({ onSend, disabled, encourageVoice = false }) => {
   const [value, setValue] = useState('');
   const [listening, setListening] = useState(false);
-  const [holding, setHolding] = useState(false);
+  const [liveText, setLiveText] = useState('');
   const [hint, setHint] = useState('');
 
   const recRef = useRef(null);
-  const inputRef = useRef(null);
-  const pressTimerRef = useRef(null);
-  const longPressRef = useRef(false);
+  const finalTextRef = useRef('');
+  const interimTextRef = useRef('');
+  const stopRequestedRef = useRef(false);
+  const cancelledRef = useRef(false);
+  const endTimerRef = useRef(null);
   const hintTimerRef = useRef(null);
 
   const showHint = (text, ms = 3000) => {
@@ -29,144 +29,181 @@ const InputBar = ({ onSend, disabled, encourageVoice = false }) => {
     setValue('');
   };
 
+  const clearEndTimer = () => {
+    if (endTimerRef.current) {
+      clearTimeout(endTimerRef.current);
+      endTimerRef.current = null;
+    }
+  };
+
+  const resetTranscript = () => {
+    finalTextRef.current = '';
+    interimTextRef.current = '';
+    setLiveText('');
+  };
+
+  const finishWithText = (text) => {
+    resetTranscript();
+    stopRequestedRef.current = false;
+    cancelledRef.current = false;
+    const t = String(text || '').trim();
+    if (t) submit(t);
+    else showHint('没听清，再试一次或直接打字');
+  };
+
   const getSR = () =>
     typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
 
   const startRecognition = () => {
+    if (disabled || listening) return;
     const SR = getSR();
     if (!SR) {
       showHint('当前浏览器不支持语音识别，请直接打字');
-      return null;
+      return;
     }
     try {
       const rec = new SR();
       rec.lang = 'zh-CN';
-      rec.interimResults = false;
+      rec.continuous = true;
+      rec.interimResults = true;
       rec.maxAlternatives = 1;
-      rec.continuous = false;
+
+      resetTranscript();
+      stopRequestedRef.current = false;
+      cancelledRef.current = false;
       recRef.current = rec;
+
       rec.onstart = () => {
         setListening(true);
         setHint('');
       };
+
       rec.onresult = (e) => {
-        const t = e.results?.[0]?.[0]?.transcript || '';
-        if (t) {
-          setHint('');
-          submit(t);
-        } else {
-          showHint('没听清，再说一次或直接打字');
+        let finalText = finalTextRef.current;
+        let interim = '';
+        for (let i = e.resultIndex || 0; i < e.results.length; i += 1) {
+          const res = e.results[i];
+          const transcript = res?.[0]?.transcript || '';
+          if (res.isFinal) finalText += transcript;
+          else interim += transcript;
         }
+        finalTextRef.current = finalText;
+        interimTextRef.current = interim;
+        setLiveText(`${finalText}${interim}`.trim());
       };
+
       rec.onerror = (e) => {
         if (e?.error === 'aborted') return;
         if (e?.error === 'not-allowed' || e?.error === 'service-not-allowed') {
           showHint('麦克风未授权，请在浏览器允许麦克风后重试');
         } else if (e?.error === 'no-speech') {
-          showHint('没听清，再说一次或直接打字');
+          showHint('没听到声音，再试一次或直接打字');
+        } else if (e?.error === 'network') {
+          showHint('语音识别网络异常，请直接打字');
         } else {
-          showHint('没听清，直接打字也行');
+          showHint('语音识别没成功，请再试一次或直接打字');
         }
       };
+
       rec.onend = () => {
-        setListening(false);
-        setHolding(false);
+        if (recRef.current !== rec) return;
         recRef.current = null;
+        clearEndTimer();
+        setListening(false);
+        if (cancelledRef.current) {
+          cancelledRef.current = false;
+          stopRequestedRef.current = false;
+          resetTranscript();
+          return;
+        }
+        const text = `${finalTextRef.current}${interimTextRef.current}`.trim();
+        const hadStop = stopRequestedRef.current;
+        if (text) {
+          finishWithText(text);
+        } else if (hadStop) {
+          finishWithText('');
+        } else {
+          stopRequestedRef.current = false;
+          resetTranscript();
+          showHint('没听到声音，点击麦克风重新录音');
+        }
       };
+
       rec.start();
-      return rec;
+      showHint('正在录音…');
     } catch {
+      recRef.current = null;
+      setListening(false);
       showHint('语音不可用，请直接打字');
-      return null;
     }
   };
 
-  const stopRecognition = () => {
+  const stopAndRecognize = () => {
+    const rec = recRef.current;
+    if (!rec) return;
+    stopRequestedRef.current = true;
+    showHint('正在识别…', 0);
     try {
-      recRef.current?.stop?.();
+      rec.stop();
+    } catch {
+      // 如果 stop 不可用，直接按当前已采集的文字收尾
+      recRef.current = null;
+      setListening(false);
+      const text = `${finalTextRef.current}${interimTextRef.current}`.trim();
+      finishWithText(text);
+      return;
+    }
+    clearEndTimer();
+    endTimerRef.current = setTimeout(() => {
+      if (recRef.current !== rec) return;
+      recRef.current = null;
+      try {
+        rec.abort();
+      } catch {
+        // ignore
+      }
+      setListening(false);
+      const text = `${finalTextRef.current}${interimTextRef.current}`.trim();
+      finishWithText(text);
+    }, 1600);
+  };
+
+  const cancelRecording = () => {
+    const rec = recRef.current;
+    recRef.current = null;
+    cancelledRef.current = true;
+    stopRequestedRef.current = false;
+    clearEndTimer();
+    try {
+      rec?.abort?.();
     } catch {
       // ignore
     }
+    setListening(false);
+    resetTranscript();
+    showHint('已取消录音', 2000);
+    setTimeout(() => {
+      cancelledRef.current = false;
+    }, 120);
   };
 
   const handleMicClick = () => {
     if (disabled) return;
     if (listening) {
-      stopRecognition();
-      return;
+      stopAndRecognize();
+    } else {
+      startRecognition();
     }
-    startRecognition();
-  };
-
-  const clearPressTimer = () => {
-    if (pressTimerRef.current) {
-      clearTimeout(pressTimerRef.current);
-      pressTimerRef.current = null;
-    }
-  };
-
-  const onInputPointerDown = (e) => {
-    if (disabled || listening) return;
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    // 触屏/手写笔：阻止默认聚焦与长按菜单，改为 350ms 后进入按住说话
-    if (e.pointerType !== 'mouse') e.preventDefault();
-    longPressRef.current = false;
-    clearPressTimer();
-    pressTimerRef.current = setTimeout(() => {
-      longPressRef.current = true;
-      setHolding(true);
-      try {
-        inputRef.current?.blur?.();
-      } catch {
-        // ignore
-      }
-      const rec = startRecognition();
-      if (!rec) {
-        setHolding(false);
-        longPressRef.current = false;
-      }
-    }, LONG_PRESS_MS);
-  };
-
-  const finishPress = (e) => {
-    clearPressTimer();
-    const wasLong = longPressRef.current;
-    if (wasLong) {
-      longPressRef.current = false;
-      setHolding(false);
-      stopRecognition();
-      if (e?.pointerType !== 'mouse') e?.preventDefault?.();
-    }
-    return wasLong;
-  };
-
-  const onInputPointerUp = (e) => {
-    const wasLong = finishPress(e);
-    // 触屏快速点按：手动聚焦，正常弹出键盘
-    if (!wasLong && e.pointerType !== 'mouse') {
-      try {
-        inputRef.current?.focus?.();
-      } catch {
-        // ignore
-      }
-    }
-  };
-
-  const onInputPointerCancel = (e) => {
-    finishPress(e);
-  };
-
-  const onInputPointerLeave = (e) => {
-    // 鼠标按住移出输入框时取消/结束；触屏不用 leave 结束，避免误停
-    if (e.pointerType === 'mouse') finishPress(e);
   };
 
   useEffect(
     () => () => {
-      clearPressTimer();
+      clearEndTimer();
       if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
+      const rec = recRef.current;
+      recRef.current = null;
       try {
-        recRef.current?.abort?.();
+        rec?.abort?.();
       } catch {
         // ignore
       }
@@ -176,33 +213,46 @@ const InputBar = ({ onSend, disabled, encourageVoice = false }) => {
 
   return (
     <div className="bg-[#fbf8f3] border-t border-[#eadfd0]">
-      {(listening || holding) && (
-        <div className="mx-3 mt-2 rounded-xl border border-orange-300 bg-orange-50 px-3 py-2 flex items-center gap-2 text-xs text-orange-700">
-          <Mic size={14} className="animate-pulse shrink-0" />
-          <span className="flex-1">
-            {holding
-              ? listening
-                ? '长按说话中…松开结束并发送'
-                : '正在准备麦克风…'
-              : '正在听…说完自动识别'}
-          </span>
-          <span className="flex items-center gap-0.5">
-            <span className="w-1 h-1 rounded-full bg-[#a99b85] animate-bounce" />
-            <span className="w-1 h-1 rounded-full bg-[#a99b85] animate-bounce [animation-delay:120ms]" />
-            <span className="w-1 h-1 rounded-full bg-[#a99b85] animate-bounce [animation-delay:240ms]" />
-          </span>
+      {listening && (
+        <div className="mx-3 mt-2 rounded-xl border border-orange-300 bg-orange-50 px-3 py-2.5">
+          <div className="flex items-center gap-2 text-xs text-orange-700">
+            <span className="w-2 h-2 rounded-full bg-[#a05a45] animate-pulse shrink-0" />
+            <span className="flex-1">正在录音…再点一次麦克风，或点「结束录音并识别」</span>
+            <span className="flex items-center gap-0.5 shrink-0">
+              <span className="w-1 h-1 rounded-full bg-[#a99b85] animate-bounce" />
+              <span className="w-1 h-1 rounded-full bg-[#a99b85] animate-bounce [animation-delay:120ms]" />
+              <span className="w-1 h-1 rounded-full bg-[#a99b85] animate-bounce [animation-delay:240ms]" />
+            </span>
+          </div>
+          {liveText && (
+            <p className="mt-1.5 text-xs text-stone-600 leading-relaxed break-words">{liveText}</p>
+          )}
+          <div className="mt-2 flex gap-2">
+            <button
+              type="button"
+              onClick={cancelRecording}
+              className="flex-1 h-8 rounded-lg border border-[#e6dac8] bg-white/80 text-xs text-stone-600 hover:bg-white"
+            >
+              取消
+            </button>
+            <button
+              type="button"
+              onClick={stopAndRecognize}
+              className="flex-[1.4] h-8 rounded-lg bg-orange-500 text-white text-xs font-medium hover:bg-orange-600 inline-flex items-center justify-center gap-1.5"
+            >
+              <Square size={11} fill="currentColor" /> 结束录音并识别
+            </button>
+          </div>
         </div>
       )}
 
-      {hint && (
-        <p className="px-4 pt-1.5 text-[11px] text-gray-400">{hint}</p>
-      )}
+      {hint && <p className="px-4 pt-1.5 text-[11px] text-gray-400">{hint}</p>}
 
       <div className="p-3 flex items-center gap-2">
         <button
           onClick={handleMicClick}
           disabled={disabled}
-          title={listening ? '正在听…点击结束' : '语音输入'}
+          title={listening ? '点击停止录音并识别' : '点击开始录音'}
           className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center transition ${
             listening
               ? 'bg-orange-500 text-white ring-2 ring-[#d9cbb8]'
@@ -211,22 +261,15 @@ const InputBar = ({ onSend, disabled, encourageVoice = false }) => {
               : 'bg-orange-100 text-orange-600'
           } disabled:opacity-50`}
         >
-          <Mic size={18} />
+          {listening ? <Square size={14} fill="currentColor" /> : <Mic size={18} />}
         </button>
         <input
-          ref={inputRef}
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && submit(value)}
-          onPointerDown={onInputPointerDown}
-          onPointerUp={onInputPointerUp}
-          onPointerCancel={onInputPointerCancel}
-          onPointerLeave={onInputPointerLeave}
-          onContextMenu={(e) => e.preventDefault()}
           disabled={disabled}
-          placeholder={holding ? '松开发送…' : '中午想吃啥～（长按说话）'}
-          style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none' }}
-          className="flex-1 min-w-0 h-9 px-3 rounded-full border border-gray-200 text-sm outline-none focus:border-orange-300 disabled:bg-gray-50 select-none touch-none"
+          placeholder={listening ? '正在录音，再点麦克风结束并识别…' : '说说你想吃啥～'}
+          className="flex-1 min-w-0 h-9 px-3 rounded-full border border-gray-200 text-sm outline-none focus:border-orange-300 disabled:bg-gray-50"
         />
         <button
           onClick={() => submit(value)}
